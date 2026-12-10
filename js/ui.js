@@ -6,7 +6,7 @@ function showGoal(){$('goal').textContent=`المرحلة ${level.id}: ${goalTex
 const unlocked=l=>l.id===1||stars[l.id-1]>0;
 
 function start(lv=null){
-  audio();lockPortrait();startMusic();duckMusic(1);level=lv;state='play';won=false;golds=0;
+  audio();lockLandscape();startMusic();duckMusic(1);level=lv;state='play';won=false;golds=0;
   animals=[];halves=[];bits=[];texts=[];trail=[];queue=[];slashes=[];rings=[];bag=[];
   t=score=cut=bestCombo=specials=dbl=slow=chain=flash=lastSec=energy=shake=0;
   lives=3;stage=1;comboM=1;ts=1;down=false;
@@ -63,6 +63,13 @@ $('mute').onclick=e=>{muted=!muted;applyMute();e.currentTarget.classList.toggle(
 addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.code==='Space'&&state==='play'){e.preventDefault();superSlash()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
-/* الوضع العمودي: نحاول القفل (يعمل على أندرويد فقط)، وإلا نوقف اللعبة عند التدوير الأفقي */
-function lockPortrait(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
-{const mq=matchMedia('(orientation:landscape) and (max-height:500px)'),on=e=>{if(e.matches)pause()};mq.addEventListener?mq.addEventListener('change',on):mq.addListener&&mq.addListener(on)}
+/* الوضع الأفقي: نحاول القفل (يعمل على أندرويد فقط)، وإلا نوقف اللعبة عند التدوير العمودي */
+function lockLandscape(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+{const mq=matchMedia('(orientation:portrait) and (pointer:coarse)'),on=e=>{if(e.matches)pause()};mq.addEventListener?mq.addEventListener('change',on):mq.addListener&&mq.addListener(on)}
+
+/* زر ملء الشاشة (يخفى إذا لم يدعمه المتصفح، مثل iPhone) */
+{const b=$('fs'),de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen;
+ if(!req)b.hidden=true;
+ b.onclick=()=>{const on=document.fullscreenElement||document.webkitFullscreenElement;
+  if(on)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else Promise.resolve(req.call(de)).then(lockLandscape).catch(()=>{})}}

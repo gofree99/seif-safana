@@ -11,7 +11,7 @@ function effects(dt){
 function draw(){
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const jit=shake&&!matchMedia('(prefers-reduced-motion:reduce)').matches?shake*16:0;
   g.setTransform(DPR,0,0,DPR,rnd(-jit,jit),rnd(-jit,jit));
-  const now=performance.now();
+  const now=performance.now(),K_=Math.max(.55,Math.min(1.25,H/720));
   for(const a of animals){
     const K=KINDS[a.kind],d=a.r*3;
     g.save();g.translate(a.x,a.y);
@@ -24,9 +24,9 @@ function draw(){
       g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([9,10]);g.lineDashOffset=-now/40;g.beginPath();g.arc(0,0,a.r*1.4,0,TAU);g.stroke();g.setLineDash([]);
     }
     g.rotate(a.rot);g.drawImage(a.gold?GOLD[a.kind]:IMG[a.kind],-d/2,-d/2,d,d);g.restore();
-    if(K.tag){g.font='800 15px Cairo,Tahoma';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
-      const w=g.measureText(K.tag).width+18,y=a.y+a.r*1.5;
-      g.fillStyle=INK;g.beginPath();g.roundRect?g.roundRect(a.x-w/2,y-12,w,24,12):g.rect(a.x-w/2,y-12,w,24);g.fill();
+    if(K.tag){g.font=`800 ${15*K_}px Cairo,Tahoma`;g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
+      const w=g.measureText(K.tag).width+18*K_,y=a.y+a.r*1.5;
+      g.fillStyle=INK;g.beginPath();g.roundRect?g.roundRect(a.x-w/2,y-12*K_,w,24*K_,12*K_):g.rect(a.x-w/2,y-12*K_,w,24*K_);g.fill();
       g.fillStyle=K.glow;g.fillText(K.tag,a.x,y+1)}
   }
   g.globalCompositeOperation='lighter';
@@ -63,8 +63,8 @@ function draw(){
   if(dbl>0){g.globalAlpha=Math.min(1,dbl);g.strokeStyle='#ffc93c';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);g.globalAlpha=1}
   if(flash>0){g.globalAlpha=flash*.6;g.fillStyle=flashCol;g.fillRect(0,0,W,H);g.globalAlpha=1}
   g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.lineJoin='round';
-  for(const s of texts){g.globalAlpha=Math.min(1,s.life*2);g.font=`800 ${s.size}px Cairo,Tahoma`;
-    g.lineWidth=6;g.strokeStyle=s.arrow?'#fff':INK;g.strokeText(s.str,s.x,s.y);g.fillStyle=s.col;g.fillText(s.str,s.x,s.y);
-    if(s.arrow){const ax=s.x,ay=s.y-62;g.beginPath();[[-10,-24],[10,-24],[10,2],[22,2],[0,28],[-22,2],[-10,2]].forEach(([i,j])=>g.lineTo(ax+i,ay+j));g.closePath();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();g.fill()}}
+  for(const s of texts){g.globalAlpha=Math.min(1,s.life*2);g.font=`800 ${s.size*K_}px Cairo,Tahoma`;
+    g.lineWidth=6*K_;g.strokeStyle=s.arrow?'#fff':INK;g.strokeText(s.str,s.x,s.y);g.fillStyle=s.col;g.fillText(s.str,s.x,s.y);
+    if(s.arrow){const ax=s.x,ay=s.y-62*K_;g.beginPath();[[-10,-24],[10,-24],[10,2],[22,2],[0,28],[-22,2],[-10,2]].forEach(([i,j])=>g.lineTo(ax+i*K_,ay+j*K_));g.closePath();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();g.fill()}}
   g.globalAlpha=1;
 }

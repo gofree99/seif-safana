@@ -42,8 +42,8 @@ function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.heig
 function resize(){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   const k=W?[w/W,h/H]:null;
-  W=w;H=h;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;
-  R=Math.max(24,Math.min(42,Math.min(W,H*.6)*.07));
+  W=w;H=h;DPR=Math.max(1,Math.min(devicePixelRatio||1,2,2200/W));cv.width=W*DPR;cv.height=H*DPR;
+  R=Math.max(15,Math.min(40,H*.047)); /* زهور صغيرة نسبياً داخل ملعب عريض */
   if(k)for(const a of animals){a.x*=k[0];a.y*=k[1]}
   paintBg();
 }

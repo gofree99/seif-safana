@@ -17,7 +17,7 @@ function launch(kind,fromSide){
   }else{
     x=W*rnd(.1,.9);y=H+r;
     const air=rnd(.4,.8);vy=-Math.sqrt(2*grav*(H*air+r));
-    vx=(W*rnd(.2,.8)-x)/(-2*vy/grav);
+    vx=(Math.max(W*.08,Math.min(W*.92,x+W*rnd(-.3,.3)))-x)/(-2*vy/grav);
   }
   // السرعة الأعلى تقصّر زمن الطيران وتُبقي المسار نفسه
   animals.push({kind,x,y,vx:vx*boost,vy:vy*boost,g:grav*boost*boost,r,rot:rnd(-.4,.4),vr:rnd(-1,1)*K.spin,age:0,ph:rnd(0,TAU),wave:!K.bomb&&Math.random()<.25?rnd(1.5,3)*R:0});
@@ -57,7 +57,7 @@ function spawner(dt){
     tone(660,990,.12,.08,'triangle');tone(990,1320,.14,.08,'triangle',.1);
   }
 }
-function say(x,y,str,col,size=26){texts.push({x:Math.max(70,Math.min(W-70,x)),y:Math.max(130,y),str,col,size,life:1})}
+function say(x,y,str,col,size=26){texts.push({x:Math.max(W*.1,Math.min(W*.9,x)),y:Math.max(H*.2,y),str,col,size,life:1})}
 function addScore(v){score+=v;$('score').textContent=score}
 
 function hearts(){$('lives').innerHTML='♥'.repeat(lives)+'<s>'+'♥'.repeat(3-lives)+'</s>'}
@@ -71,7 +71,7 @@ function boom(a){
   const bomb=a.kind==='bomb';
   if(bomb){lives--;hearts();say(a.x,a.y-a.r,'خسرت روحاً!','#ff3b4f',32);if(!lives){overT=.9;state='over';down=false}}
   else{addScore(Math.max(-score,-200));sfx('down',.9);laugh(.15);
-    texts.push({x:Math.max(70,Math.min(W-70,a.x+a.r*.5)),y:Math.max(150,a.y+a.r),str:'\u200e-200',col:'#ff3b30',size:44,life:1.3,arrow:true})}
+    texts.push({x:Math.max(W*.1,Math.min(W*.9,a.x+a.r*.5)),y:Math.max(H*.22,a.y+a.r),str:'\u200e-200',col:'#ff3b30',size:44,life:1.3,arrow:true})}
   flash=.75;flashCol=bomb?'#ffd27a':'#ff3a1f';shake=.5;rings.push({x:a.x,y:a.y,r:R*6,col:'#ffb03a',life:1});
   for(let i=0;i<50;i++){const d=rnd(0,TAU),v=rnd(2,11)*R,smoke=i%4===0;
     bits.push({x:a.x,y:a.y,vx:Math.cos(d)*v*(smoke?.35:1),vy:Math.sin(d)*v*(smoke?.35:1),r:smoke?rnd(12,22):rnd(3,8),col:smoke?'#f1c9ea':pick(['#4a2418','#ffd23d','#ff6a1f']),life:rnd(.5,.9),rock:!smoke,smoke})}
