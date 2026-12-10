@@ -6,7 +6,7 @@ function showGoal(){$('goal').textContent=`المرحلة ${level.id}: ${goalTex
 const unlocked=l=>l.id===1||stars[l.id-1]>0;
 
 function start(lv=null){
-  audio();level=lv;state='play';won=false;golds=0;
+  audio();startMusic();duckMusic(1);level=lv;state='play';won=false;golds=0;
   animals=[];halves=[];bits=[];texts=[];trail=[];queue=[];slashes=[];rings=[];bag=[];
   t=score=cut=bestCombo=specials=dbl=slow=chain=flash=lastSec=energy=shake=0;
   lives=3;stage=1;comboM=1;ts=1;down=false;
@@ -17,7 +17,7 @@ function start(lv=null){
   if(level){showGoal();say(W/2,H*.35,goalText(level.goal),'#ffe14d',30)}
 }
 function finish(){
-  endChain();state='end';down=false;slashes=[];rings=[];
+  stopMusic();endChain();state='end';down=false;slashes=[];rings=[];
   const success=!!level&&won&&lives>0,next=level&&LEVELS[level.id];
   let line;
   if(level){
@@ -36,7 +36,7 @@ function finish(){
   [523,659,784].forEach((f,i)=>tone(f,f,.3,.12,'triangle',i*.14));
 }
 function openLevels(){
-  state='menu';animals=[];halves=[];bits=[];texts=[];queue=[];slashes=[];rings=[];dbl=slow=flash=shake=0;$('hud').hidden=true;$('super').hidden=true;
+  stopMusic();state='menu';animals=[];halves=[];bits=[];texts=[];queue=[];slashes=[];rings=[];dbl=slow=flash=shake=0;$('hud').hidden=true;$('super').hidden=true;
   $('levelList').replaceChildren(...LEVELS.map(l=>{
     const b=document.createElement('button'),n=stars[l.id]||0;b.className='level';b.disabled=!unlocked(l);
     b.innerHTML=`<b>${unlocked(l)?l.id:'🔒'}</b><span>${goalText(l.goal)}</span><em>${'★'.repeat(n)}${'☆'.repeat(3-n)}</em>`;
@@ -44,7 +44,7 @@ function openLevels(){
   }));
   show('levelScreen');
 }
-function pause(){if(state!=='play')return;endChain();down=false;state='pause';show('pauseScreen')}
+function pause(){if(state!=='play')return;duckMusic(.15);endChain();down=false;state='pause';show('pauseScreen')}
 
 $('start').disabled=$('levels').disabled=true;
 ready.then(()=>$('levels').disabled=false);
@@ -52,11 +52,11 @@ $('start').onclick=()=>start();
 $('levels').onclick=openLevels;
 $('restart').onclick=$('again').onclick=()=>start(level);
 $('nextLevel').onclick=()=>start(LEVELS[level.id]);
-$('quit').onclick=$('menuBtn').onclick=()=>level?openLevels():(state='menu',$('hud').hidden=$('super').hidden=true,animals=[],show('startScreen'));
+$('quit').onclick=$('menuBtn').onclick=()=>level?openLevels():(stopMusic(),state='menu',$('hud').hidden=$('super').hidden=true,animals=[],show('startScreen'));
 $('back').onclick=()=>show('startScreen');
-$('resume').onclick=()=>{audio();state='play';show(null)};
+$('resume').onclick=()=>{audio();duckMusic(1);state='play';show(null)};
 $('pause').onclick=pause;
 $('super').onclick=superSlash;
-$('mute').onclick=e=>{muted=!muted;e.currentTarget.classList.toggle('off',muted)};
+$('mute').onclick=e=>{muted=!muted;applyMute();e.currentTarget.classList.toggle('off',muted)};
 addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.code==='Space'&&state==='play'){e.preventDefault();superSlash()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});

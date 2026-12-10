@@ -24,13 +24,14 @@ function launch(kind,fromSide){
 }
 let deck=[];
 const deal=()=>{if(!deck.length)deck=[...NORMAL].sort(()=>Math.random()-.5);return deck.pop()};
-function laugh(){
+function laugh(delay=0){
+  if(sfx('laugh',.9,delay))return;
   [0,1,2,3,4,5].forEach(i=>{const f=430-i*34;tone(f,f*.62,.11,.2,'sawtooth',i*.13);tone(f*1.5,f*.9,.09,.07,'square',i*.13)});
 }
 function evil(){
   const r=R*KINDS.monkey.size;
   animals.push({kind:'monkey',x:W*rnd(.2,.8),y:H*rnd(.4,.62),vx:rnd(-.12,.12)*W,vy:-H*.17,g:H*.17,r,rot:0,vr:0,age:0,ph:0,wave:0,pop:.6});
-  say(W/2,H*.3,'هاهاهاها!','#ff3b30',40);laugh();flash=.35;flashCol='#7a0030';
+  say(W/2,H*.3,'هاهاهاها!','#ff3b30',40);if(!sfx('sting',.9))tone(120,60,.4,.2,'sawtooth');laugh(.5);flash=.35;flashCol='#7a0030';
 }
 // الجولة الحرة تتسارع على 4 فترات، أما المرحلة فإعداداتها ثابتة في levels.js
 function settings(){
@@ -47,7 +48,7 @@ function spawner(dt){
     for(let i=0;i<n;i++)queue.push({in:i*rnd(.07,.16),kind:deal()});
     spawnIn=c.gap*rnd(.85,1.15);
   }
-  if(c.bomb&&(bombIn-=dt)<=0&&t<end){launch('bomb',false);bombIn=c.bomb*rnd(.8,1.2);tone(1500,300,.3,.07,'square')}
+  if(c.bomb&&(bombIn-=dt)<=0&&t<end){launch('bomb',false);bombIn=c.bomb*rnd(.8,1.2);sfx('bombwarn',.8)||tone(1500,300,.3,.07,'square')}
   if(c.evil&&(evilIn-=dt)<=0&&t<end){evil();evilIn=c.evil*rnd(.9,1.2)}
   if(c.gold&&(goldIn-=dt)<=0&&t<end){launch(pick(NORMAL),false);const a=animals[animals.length-1];a.gold=true;a.vx*=1.15;a.vy*=1.15;a.g*=1.32;goldIn=c.gold*rnd(.85,1.2);tone(1319,2093,.25,.1,'triangle')}
   if(c.specials.length&&(specialIn-=dt)<=0&&t<end){
@@ -69,7 +70,7 @@ function boom(a){
   endChain();
   const bomb=a.kind==='bomb';
   if(bomb){lives--;hearts();say(a.x,a.y-a.r,'خسرت روحاً!','#ff3b4f',32);if(!lives){overT=.9;state='over';down=false}}
-  else{addScore(Math.max(-score,-200));laugh();
+  else{addScore(Math.max(-score,-200));sfx('down',.9);laugh(.15);
     texts.push({x:Math.max(70,Math.min(W-70,a.x+a.r*.5)),y:Math.max(150,a.y+a.r),str:'\u200e-200',col:'#ff3b30',size:44,life:1.3,arrow:true})}
   flash=.75;flashCol=bomb?'#ffd27a':'#ff3a1f';shake=.5;rings.push({x:a.x,y:a.y,r:R*6,col:'#ffb03a',life:1});
   for(let i=0;i<50;i++){const d=rnd(0,TAU),v=rnd(2,11)*R,smoke=i%4===0;
@@ -85,7 +86,7 @@ function slice(a,ang,fromSuper){
     bits.push({x:a.x,y:a.y,vx:Math.cos(d)*v,vy:Math.sin(d)*v,r:rnd(3,7),col:Math.random()<.3?'#fff6df':K.col,life:rnd(.4,.8),star:i%3===0})}
   cut++;chain++;chainT=.65;bestCombo=Math.max(bestCombo,chain);
   const was=comboM;comboM=chain>=6?3:chain>=3?2:1;
-  if(comboM>was){say(W/2,H*.22,'كومبو '+chain+' — نقاطك \u200e×'+comboM,'#ff8ad0',34);tone(600,600+comboM*400,.25,.14,'square')}
+  if(comboM>was){say(W/2,H*.22,'كومبو '+chain+' — نقاطك \u200e×'+comboM,'#ff8ad0',34);sfx('combo',.8)||tone(600,600+comboM*400,.25,.14,'square')}
   const pts=a.gold?150:K.pts,mult=(dbl>0?2:1)*comboM,got=pts*mult;
   addScore(got);say(a.x,a.y-a.r*.6,'\u200e+'+got,mult>1||a.gold?'#ffc93c':'#fff6df',mult>1||a.gold?32:24);
   if(!fromSuper&&energy<NEED){energy++;meter();if(energy===NEED){tone(500,1500,.4,.15,'triangle')}}
@@ -93,7 +94,7 @@ function slice(a,ang,fromSuper){
   if(a.gold){golds++;say(W/2,H*.3,'الحيوان الذهبي!','#ffe14d',38);flash=.4;flashCol='#ffd23d';
     for(let i=0;i<28;i++){const d=rnd(0,TAU),v=rnd(3,10)*R;bits.push({x:a.x,y:a.y,vx:Math.cos(d)*v,vy:Math.sin(d)*v,r:rnd(3,7),col:pick(['#fff6a8','#ffc21a']),life:rnd(.6,1.1),star:true})}
     [1047,1319,1568,2093].forEach((f,i)=>tone(f,f,.2,.1,'triangle',i*.06))}
-  hiss(5200,1400,.13,.5);tone(rnd(480,620),170,.11,.12,'triangle');
+  if(!sfx('pop',.9)){hiss(5200,1400,.13,.5);tone(rnd(480,620),170,.11,.12,'triangle')}
   if(K.glow){
     specials++;flash=.45;flashCol=K.glow;
     if(a.kind==='lion'){dbl=DOUBLE;say(W/2,H*.3,'النقاط مضاعفة!','#ffc93c',38);[523,659,784,1047].forEach((f,i)=>tone(f,f,.18,.12,'square',i*.07))}
@@ -118,7 +119,7 @@ function swipe(x,y){
   if(L<3)return;
   const now=performance.now();
   trail.push({x1:px,y1:py,x2:x,y2:y,at:now});
-  if(L>R*.7&&now-lastSwoosh>220){hiss(900,3200,.16,.16);lastSwoosh=now}
+  if(L>R*.7&&now-lastSwoosh>220){sfx('swoosh',.6)||hiss(900,3200,.16,.16);lastSwoosh=now}
   const ang=Math.atan2(dy,dx);
   const hit=[];
   for(const a of animals){
