@@ -12,16 +12,17 @@ addEventListener('error',function(e){__err((e.message||'error')+' @ '+(e.filenam
 addEventListener('unhandledrejection',function(e){__err(e.reason)});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v7">
+<link rel="stylesheet" href="css/style.css?v8">
 </head>
 <body>
-<div id="rotate" role="alert"><svg viewBox="0 0 24 24" width="84" height="84"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>دوّر التليفون للوضع العمودي باش تلعب</p></div>
+<div id="rotate" role="alert"><svg viewBox="0 0 24 24" width="84" height="84"><rect x="2" y="7" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 12v0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><p>دوّر التليفون بالعرض (أفقياً) باش تلعب</p></div>
 <div id="app">
 <canvas id="game" aria-label="ساحة اللعب"></canvas>
 <div id="hud" hidden>
   <div id="tools">
     <button class="icon" id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/></svg></button>
     <button class="icon" id="mute" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="icon" id="fs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="stat" id="timeBox"><small>الوقت</small><b id="time">1:30</b></div>
   <div class="stat"><small>النقاط</small><b id="score">0</b></div>
@@ -46,9 +47,9 @@ addEventListener('unhandledrejection',function(e){__err(e.reason)});
     <li><canvas data-k="monkey"></canvas><div><b style="color:var(--hot)">الزهرة الشريرة</b>ينقص 200</div></li>
     <li><canvas data-k="bomb"></canvas><div><b style="color:var(--hot)">القنبلة</b>تأخذ روحاً</div></li>
   </ul>
-  <button class="go" id="levels">المراحل</button>
-  <button class="go alt" id="start">جولة حرة 90 ثانية</button>
-  <small dir="ltr" style="opacity:.6">v7</small>
+  <div class="row"><button class="go" id="levels">المراحل</button>
+  <button class="go alt" id="start">جولة حرة 90 ثانية</button></div>
+  <small dir="ltr" style="opacity:.6">v8</small>
 </div></div>
 
 <div class="screen" id="levelScreen" hidden><div class="card">
@@ -59,9 +60,9 @@ addEventListener('unhandledrejection',function(e){__err(e.reason)});
 
 <div class="screen" id="pauseScreen" hidden><div class="card">
   <h2>اللعبة متوقفة</h2>
-  <button class="go" id="resume">أكمل</button>
+  <div class="row"><button class="go" id="resume">أكمل</button>
   <button class="go" id="restart">ابدأ من جديد</button>
-  <button class="go alt" id="quit">خروج</button>
+  <button class="go alt" id="quit">خروج</button></div>
 </div></div>
 
 <div class="screen" id="endScreen" hidden><div class="card">
@@ -73,21 +74,21 @@ addEventListener('unhandledrejection',function(e){__err(e.reason)});
     <div><b id="fCombo">0</b>أطول كومبو</div>
     <div><b id="fSpec">0</b>زهرة خاصة</div>
   </div>
-  <button class="go" id="nextLevel" hidden>المرحلة التالية</button>
+  <div class="row"><button class="go" id="nextLevel" hidden>المرحلة التالية</button>
   <button class="go" id="again">جولة جديدة</button>
-  <button class="go alt" id="menuBtn">القائمة</button>
+  <button class="go alt" id="menuBtn">القائمة</button></div>
 </div></div>
 </div>
 
-<script src="js/core.js?v7"></script>
-<script src="js/config.js?v7"></script>
-<script src="js/store.js?v7"></script>
-<script src="js/levels.js?v7"></script>
-<script src="js/sprites.js?v7"></script>
-<script src="js/audio.js?v7"></script>
-<script src="js/game.js?v7"></script>
-<script src="js/render.js?v7"></script>
-<script src="js/ui.js?v7"></script>
-<script src="js/main.js?v7"></script>
+<script src="js/core.js?v8"></script>
+<script src="js/config.js?v8"></script>
+<script src="js/store.js?v8"></script>
+<script src="js/levels.js?v8"></script>
+<script src="js/sprites.js?v8"></script>
+<script src="js/audio.js?v8"></script>
+<script src="js/game.js?v8"></script>
+<script src="js/render.js?v8"></script>
+<script src="js/ui.js?v8"></script>
+<script src="js/main.js?v8"></script>
 </body>
 </html>
