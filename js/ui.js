@@ -63,4 +63,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 /* الوضع العمودي: نحاول القفل (يعمل على أندرويد فقط)، وإلا نوقف اللعبة عند التدوير الأفقي */
 function lockPortrait(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
-matchMedia('(orientation:landscape) and (max-height:500px)').addEventListener('change',e=>{if(e.matches)pause()});
+{const mq=matchMedia('(orientation:landscape) and (max-height:500px)'),on=e=>{if(e.matches)pause()};mq.addEventListener?mq.addEventListener('change',on):mq.addListener&&mq.addListener(on)}

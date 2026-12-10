@@ -9,7 +9,7 @@ function effects(dt){
   for(const s of slashes)s.life-=dt*2.4;slashes=slashes.filter(s=>s.life>0);shake=Math.max(0,shake-dt);
 }
 function draw(){
-  g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);const jit=shake&&!matchMedia('(prefers-reduced-motion:reduce)').matches?shake*16:0;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const jit=shake&&!matchMedia('(prefers-reduced-motion:reduce)').matches?shake*16:0;
   g.setTransform(DPR,0,0,DPR,rnd(-jit,jit),rnd(-jit,jit));
   const now=performance.now();
   for(const a of animals){

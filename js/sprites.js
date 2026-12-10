@@ -38,7 +38,7 @@ const ready=Promise.all(Object.keys(KINDS).map(async k=>{
 });
 
 /* ---------- الخلفية ---------- */
-function paintBg(){} /* الخلفية الآن في css/style.css */
+function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height} /* الخلفية الآن في css/style.css، وهذا لوح فارغ للأمان فقط */
 function resize(){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   const k=W?[w/W,h/H]:null;
