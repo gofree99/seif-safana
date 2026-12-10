@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سيف السافانا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+<canvas id="game" aria-label="ساحة اللعب"></canvas>
+<div id="hud" hidden>
+  <div id="tools">
+    <button class="icon" id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/></svg></button>
+    <button class="icon" id="mute" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="stat" id="timeBox"><small>الوقت</small><b id="time">1:30</b></div>
+  <div class="stat"><small>النقاط</small><b id="score">0</b></div>
+  <div id="powers">
+    <div id="lives" aria-label="الأرواح"></div>
+    <div id="goal" hidden></div>
+    <div class="power" id="p2" hidden><i></i><span>النقاط مضاعفة <em dir="ltr">2x</em></span></div>
+    <div class="power" id="ps" hidden><i></i><span>حركة بطيئة</span></div>
+  </div>
+</div>
+
+<button id="super" hidden><i></i><span>الضربة الخارقة</span></button>
+
+<div class="screen" id="startScreen"><div class="card">
+  <h1>سيف السافانا</h1>
+  <p>اضغط واسحب بإصبعك أو بالفأرة لتقطع الحيوانات. اقطع 3 بسرعة لتتضاعف نقاطك. تجنب القنبلة والقرد الشرير.</p>
+  <ul>
+    <li><canvas data-k="lion"></canvas><div><b style="color:var(--gold)">الأسد</b>نقاط مضاعفة</div></li>
+    <li><canvas data-k="lioness"></canvas><div><b style="color:var(--ice)">اللبوة</b>حركة بطيئة</div></li>
+    <li><canvas data-k="rabbit"></canvas><div><b style="color:var(--violet)">الأرنب</b>موجة حيوانات</div></li>
+    <li><canvas data-k="gold"></canvas><div><b style="color:var(--gold)">الذهبي</b>150 نقطة</div></li>
+    <li><canvas data-k="monkey"></canvas><div><b style="color:var(--hot)">القرد الشرير</b>ينقص 200</div></li>
+    <li><canvas data-k="bomb"></canvas><div><b style="color:var(--hot)">القنبلة</b>تأخذ روحاً</div></li>
+  </ul>
+  <button class="go" id="levels">المراحل</button>
+  <button class="go alt" id="start">جولة حرة 90 ثانية</button>
+</div></div>
+
+<div class="screen" id="levelScreen" hidden><div class="card">
+  <h2>المراحل</h2>
+  <div id="levelList"></div>
+  <button class="go alt" id="back">رجوع</button>
+</div></div>
+
+<div class="screen" id="pauseScreen" hidden><div class="card">
+  <h2>اللعبة متوقفة</h2>
+  <button class="go" id="resume">أكمل</button>
+  <button class="go" id="restart">ابدأ من جديد</button>
+  <button class="go alt" id="quit">خروج</button>
+</div></div>
+
+<div class="screen" id="endScreen" hidden><div class="card">
+  <h2 id="endTitle">انتهى الوقت</h2>
+  <div id="final">0</div>
+  <p id="bestLine"></p>
+  <div class="facts">
+    <div><b id="fCut">0</b>حيوان قطعته</div>
+    <div><b id="fCombo">0</b>أطول كومبو</div>
+    <div><b id="fSpec">0</b>حيوان خاص</div>
+  </div>
+  <button class="go" id="nextLevel" hidden>المرحلة التالية</button>
+  <button class="go" id="again">جولة جديدة</button>
+  <button class="go alt" id="menuBtn">القائمة</button>
+</div></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
