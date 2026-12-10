@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سيف السافانا</title>
+<script>
+/* لوحة أخطاء: إذا وقع خطأ يظهر نصه في صندوق أحمر أسفل الشاشة */
+window.__err=function(e){try{var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:200;background:#7a0030;color:#fff;font:12px/1.4 monospace;padding:6px 8px;direction:ltr;text-align:left;max-height:35vh;overflow:auto;white-space:pre-wrap';b.onclick=function(){b.remove()};document.body.appendChild(b)}
+var m=(e&&e.message)||String(e);if(b.textContent.indexOf(m)<0)b.textContent+=(b.textContent?'\n':'')+m}catch(_){}};
+addEventListener('error',function(e){__err((e.message||'error')+' @ '+(e.filename||'').split('/').pop()+':'+e.lineno)});
+addEventListener('unhandledrejection',function(e){__err(e.reason)});
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v6">
 </head>
 <body>
 <div id="rotate" role="alert"><svg viewBox="0 0 24 24" width="84" height="84"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>دوّر التليفون للوضع العمودي باش تلعب</p></div>
@@ -41,6 +48,7 @@
   </ul>
   <button class="go" id="levels">المراحل</button>
   <button class="go alt" id="start">جولة حرة 90 ثانية</button>
+  <small dir="ltr" style="opacity:.6">v6</small>
 </div></div>
 
 <div class="screen" id="levelScreen" hidden><div class="card">
@@ -71,15 +79,15 @@
 </div></div>
 </div>
 
-<script src="js/core.js"></script>
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/levels.js"></script>
-<script src="js/sprites.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/game.js"></script>
-<script src="js/render.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/main.js"></script>
+<script src="js/core.js?v6"></script>
+<script src="js/config.js?v6"></script>
+<script src="js/store.js?v6"></script>
+<script src="js/levels.js?v6"></script>
+<script src="js/sprites.js?v6"></script>
+<script src="js/audio.js?v6"></script>
+<script src="js/game.js?v6"></script>
+<script src="js/render.js?v6"></script>
+<script src="js/ui.js?v6"></script>
+<script src="js/main.js?v6"></script>
 </body>
 </html>
