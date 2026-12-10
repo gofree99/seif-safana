@@ -43,6 +43,8 @@ function openLevels(){
     b.onclick=()=>start(l);return b;
   }));
   show('levelScreen');
+  const cur=[...$('levelList').children].find((b,i)=>!b.disabled&&!(stars[i+1]>0));
+  if(cur)cur.scrollIntoView({block:'center'});
 }
 function pause(){if(state!=='play')return;duckMusic(.15);endChain();down=false;state='pause';show('pauseScreen')}
 
