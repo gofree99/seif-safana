@@ -91,7 +91,7 @@ function slice(a,ang,fromSuper){
   addScore(got);say(a.x,a.y-a.r*.6,'\u200e+'+got,mult>1||a.gold?'#ffc93c':'#fff6df',mult>1||a.gold?32:24);
   if(!fromSuper&&energy<NEED){energy++;meter();if(energy===NEED){tone(500,1500,.4,.15,'triangle')}}
   rings.push({x:a.x,y:a.y,r:a.r*(a.gold?4:2.4),col:a.gold?'#ffe14d':K.rim,life:1});
-  if(a.gold){golds++;say(W/2,H*.3,'الحيوان الذهبي!','#ffe14d',38);flash=.4;flashCol='#ffd23d';
+  if(a.gold){golds++;say(W/2,H*.3,'الزهرة الذهبية!','#ffe14d',38);flash=.4;flashCol='#ffd23d';
     for(let i=0;i<28;i++){const d=rnd(0,TAU),v=rnd(3,10)*R;bits.push({x:a.x,y:a.y,vx:Math.cos(d)*v,vy:Math.sin(d)*v,r:rnd(3,7),col:pick(['#fff6a8','#ffc21a']),life:rnd(.6,1.1),star:true})}
     [1047,1319,1568,2093].forEach((f,i)=>tone(f,f,.2,.1,'triangle',i*.06))}
   if(!sfx('pop',.9)){hiss(5200,1400,.13,.5);tone(rnd(480,620),170,.11,.12,'triangle')}
@@ -99,7 +99,7 @@ function slice(a,ang,fromSuper){
     specials++;flash=.45;flashCol=K.glow;
     if(a.kind==='lion'){dbl=DOUBLE;say(W/2,H*.3,'النقاط مضاعفة!','#ffc93c',38);[523,659,784,1047].forEach((f,i)=>tone(f,f,.18,.12,'square',i*.07))}
     if(a.kind==='lioness'){slow=SLOW;say(W/2,H*.37,'تجمّد!','#7fe4ff',38);[1568,1175,880].forEach((f,i)=>tone(f,f*.97,.35,.1,'sine',i*.09))}
-    if(a.kind==='rabbit'){say(W/2,H*.44,'موجة حيوانات!','#d68bff',38);for(let i=0;i<14;i++)queue.push({in:.1+i*.06,kind:deal()});tone(200,900,.5,.12,'sawtooth')}
+    if(a.kind==='rabbit'){say(W/2,H*.44,'موجة زهور!','#d68bff',38);for(let i=0;i<14;i++)queue.push({in:.1+i*.06,kind:deal()});tone(200,900,.5,.12,'sawtooth')}
   }
 }
 function endChain(){chain=0;chainT=0;comboM=1}

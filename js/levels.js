@@ -1,5 +1,5 @@
-/* المراحل. الهدف: score نقاط، cut حيوانات، combo أطول كومبو، gold حيوانات ذهبية
-   time مدة المرحلة، speed السرعة، gap ثوانٍ بين الدفعات، count عدد الحيوانات في الدفعة
+/* المراحل. الهدف: score نقاط، cut زهور، combo أطول كومبو، gold زهور ذهبية
+   time مدة المرحلة، speed السرعة، gap ثوانٍ بين الدفعات، count عدد الزهور في الدفعة
    bomb / evil / gold: كل كم ثانية تظهر (0 = لا تظهر) */
 const L=(time,goal,speed,gap,count,bomb,evil,gold,specials)=>({time,goal,speed,gap,count,bomb,evil,gold,specials});
 const LEVELS=[
@@ -14,4 +14,4 @@ const LEVELS=[
   L(60,['combo',8],   1.2, .95,[2,4], 7, 11,0, ['rabbit','lioness']),
   L(75,['score',4500],1.32,.8, [2,4], 4.5,9,12,['lion','lioness','rabbit'])
 ].map((l,i)=>({...l,id:i+1}));
-const goalText=([k,n])=>k==='score'?`اجمع ${n} نقطة`:k==='cut'?`اقطع ${n} حيواناً`:k==='combo'?`حقق كومبو ${n}`:`اقطع ${n} حيوانات ذهبية`;
+const goalText=([k,n])=>k==='score'?`اجمع ${n} نقطة`:k==='cut'?`اقطع ${n} زهرة`:k==='combo'?`حقق كومبو ${n}`:`اقطع ${n} زهرات ذهبية`;

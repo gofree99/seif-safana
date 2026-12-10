@@ -8,7 +8,7 @@ function sticker(draw,rim){
 }
 const IMG={},GOLD={};let backdrop=null;
 const ready=Promise.all(Object.keys(KINDS).map(async k=>{
-  const src=await load(asset(k,`assets/animals/${k}.png`)),m=200/Math.max(src.width,src.height),w=src.width*m,h=src.height*m;
+  const src=await load(asset(k,`assets/${KINDS[k].dir||'animals'}/${k}.png`)),m=200/Math.max(src.width,src.height),w=src.width*m,h=src.height*m;
   IMG[k]=sticker(x=>x.drawImage(src,(S-w)/2,(S-h)/2,w,h),KINDS[k].rim);
 })).then(()=>{
   for(const k of NORMAL){const c=sticker(x=>x.drawImage(IMG[k],0,0),'#ffe14d'),x=c.getContext('2d');
@@ -18,7 +18,7 @@ const ready=Promise.all(Object.keys(KINDS).map(async k=>{
     const f=x.createLinearGradient(40,40,200,200);[[0,'#554400'],[.42,'#221800'],[.52,'#bba860'],[.62,'#221800'],[1,'#332000']].forEach(s=>f.addColorStop(...s));
     x.fillStyle=f;x.fillRect(0,0,S,S);
     x.globalCompositeOperation='destination-in';x.drawImage(mask,0,0);GOLD[k]=c}
-  IMG.gold=GOLD.fox;
+  IMG.gold=GOLD.rose;
 }).then(()=>load(asset('bg','assets/bg.jpg'))).then(i=>{
   backdrop=i;if(W)paintBg();
   document.querySelectorAll('li canvas').forEach(c=>{c.width=c.height=S;c.getContext('2d').drawImage(IMG[c.dataset.k],0,0)});
