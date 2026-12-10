@@ -69,3 +69,5 @@ ul li{gap:8px;padding:6px 8px;font-size:13px}li canvas{width:46px;height:46px}
 @keyframes turn{0%,30%{transform:rotate(90deg)}70%,100%{transform:rotate(0)}}
 @media (orientation:landscape) and (max-height:500px){#rotate{display:flex}}
 @media (prefers-reduced-motion:reduce){#rotate svg{animation:none}}
+
+#levelList{max-height:58vh;overflow-y:auto;padding:2px;overscroll-behavior:contain}
