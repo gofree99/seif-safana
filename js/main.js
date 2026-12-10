@@ -6,7 +6,7 @@ function frame(now){
     else if(state==='over'&&(overT-=dt)<=0)finish();
     if(state!=='pause')effects(dt);
     draw();
-  }catch(e){console.error(e)}
+  }catch(e){console.error(e);window.__err&&__err(e)}
   requestAnimationFrame(frame);
 }
 new ResizeObserver(resize).observe(cv);
