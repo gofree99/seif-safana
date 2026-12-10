@@ -18,11 +18,11 @@ const KINDS={
   lavender:{dir:'flowers',col:'#9a7cff',rim:'#b79cff',pts:20,size:1.1,spin:1.4,sp:1.12},
   rose:{dir:'flowers',col:'#ff2f4f',rim:'#ff2f4f',pts:30,size:1.06,spin:.8,sp:1},
   marigold:{dir:'flowers',col:'#ff9a1f',rim:'#ffb03a',pts:20,size:1.04,spin:.9,sp:1},
-  /* الزهور الخاصة: المفاتيح lion/lioness/rabbit قديمة لكن الصور زهور (عباد الشمس، أوركيد أزرق، أوركيد بنفسجي) */
+  /* الزهور الخاصة: المفاتيح lion/lioness/rabbit قديمة لكن الصور زهور (عباد الشمس، زهرة الذرة الزرقاء ice_flower، أوركيد بنفسجي) */
   lion:{dir:'flowers',col:'#ffc93c',rim:'#ff9a1f',pts:50,size:1.18,spin:.5,sp:.92,glow:'#ffc93c',tag:'\u200e2x'},
-  lioness:{dir:'flowers',col:'#7fe4ff',rim:'#7fe4ff',pts:50,size:1.1,spin:.5,sp:.92,glow:'#7fe4ff',tag:'بطء'},
+  lioness:{dir:'flowers',file:'ice_flower',col:'#7fe4ff',rim:'#7fe4ff',pts:50,size:1.1,spin:.5,sp:.92,glow:'#7fe4ff',tag:'بطء'},
   rabbit:{dir:'flowers',col:'#d68bff',rim:'#e08bff',pts:50,size:1.04,spin:.8,sp:.95,glow:'#d68bff',tag:'موجة'},
-  monkey:{col:'#8a4a2c',rim:'#ff5a1f',pts:-200,size:1.2,spin:.7,sp:.9,bomb:true}
+  monkey:{col:'#ff2fa0',rim:'#ff2fa0',pts:-200,size:1.2,spin:.7,sp:.9,bomb:true}
 };
 KINDS.bomb={col:'#ff6a1f',rim:'#ff2f4f',pts:0,size:1.1,spin:.5,sp:.95,bomb:true};
 const NORMAL=['bird','protea','daffodil','iris','calla','lily','daisy','hydrangea','tulip','fuchsia','morning','lotus','pansy','thistle','lavender','rose','marigold'];

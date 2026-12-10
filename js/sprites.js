@@ -5,7 +5,7 @@ const load=src=>{const i=new Image();i.src=src;return i.decode().then(()=>i)};
 /* إذا نقصت صورة لا تتعطل اللعبة: نرسم دائرة بديلة ونسجل اسم الملف الناقص */
 const MISSING=[];
 async function loadKind(k){
-  const src=asset(k,`assets/${KINDS[k].dir||'animals'}/${k}.png`);
+  const src=asset(k,`assets/${KINDS[k].dir||'animals'}/${KINDS[k].file||k}.png`);
   try{return await load(src)}catch(e){
     MISSING.push(src);console.warn('صورة ناقصة:',src);
     const c=document.createElement('canvas');c.width=c.height=200;const x=c.getContext('2d');
@@ -30,8 +30,7 @@ const ready=Promise.all(Object.keys(KINDS).map(async k=>{
     x.fillStyle=f;x.fillRect(0,0,S,S);
     x.globalCompositeOperation='destination-in';x.drawImage(mask,0,0);GOLD[k]=c}
   IMG.gold=GOLD.rose;
-}).then(()=>load(asset('bg','assets/bg.jpg')).catch(()=>{MISSING.push('assets/bg.jpg');return null})).then(i=>{
-  backdrop=i;if(W)paintBg();
+}).then(()=>{}).then(()=>{
   try{document.querySelectorAll('li canvas').forEach(c=>{c.width=c.height=S;c.getContext('2d').drawImage(IMG[c.dataset.k],0,0)})}catch(e){console.warn(e)}
   if(MISSING.length){const p=document.createElement('p');p.dir='ltr';p.style.cssText='color:#ff6a7a;font-size:13px;word-break:break-all';
     p.textContent='Missing files: '+MISSING.join(' , ');document.querySelector('#startScreen .card').prepend(p)}
@@ -39,13 +38,7 @@ const ready=Promise.all(Object.keys(KINDS).map(async k=>{
 });
 
 /* ---------- الخلفية ---------- */
-function paintBg(){
-  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;
-  const x=bg.getContext('2d');x.fillStyle='#1a0b6a';x.fillRect(0,0,bg.width,bg.height);
-  if(!backdrop)return;
-  const k=Math.max(bg.width/backdrop.width,bg.height/backdrop.height),w=backdrop.width*k,h=backdrop.height*k;
-  x.drawImage(backdrop,(bg.width-w)/2,bg.height-h,w,h);
-}
+function paintBg(){} /* الخلفية الآن في css/style.css */
 function resize(){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   const k=W?[w/W,h/H]:null;

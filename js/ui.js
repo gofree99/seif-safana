@@ -6,7 +6,7 @@ function showGoal(){$('goal').textContent=`المرحلة ${level.id}: ${goalTex
 const unlocked=l=>l.id===1||stars[l.id-1]>0;
 
 function start(lv=null){
-  audio();startMusic();duckMusic(1);level=lv;state='play';won=false;golds=0;
+  audio();lockPortrait();startMusic();duckMusic(1);level=lv;state='play';won=false;golds=0;
   animals=[];halves=[];bits=[];texts=[];trail=[];queue=[];slashes=[];rings=[];bag=[];
   t=score=cut=bestCombo=specials=dbl=slow=chain=flash=lastSec=energy=shake=0;
   lives=3;stage=1;comboM=1;ts=1;down=false;
@@ -60,3 +60,7 @@ $('super').onclick=superSlash;
 $('mute').onclick=e=>{muted=!muted;applyMute();e.currentTarget.classList.toggle('off',muted)};
 addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.code==='Space'&&state==='play'){e.preventDefault();superSlash()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+
+/* الوضع العمودي: نحاول القفل (يعمل على أندرويد فقط)، وإلا نوقف اللعبة عند التدوير الأفقي */
+function lockPortrait(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}}
+matchMedia('(orientation:landscape) and (max-height:500px)').addEventListener('change',e=>{if(e.matches)pause()});
